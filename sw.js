@@ -1,6 +1,6 @@
 // Nejdřív síť (ať je vidět poslední verze), bez signálu uložená kopie.
-const C='malajsie2026-v6';
-const F=['./','style.css','data.js','app.js','manifest.webmanifest','icon-192.png','singapur-stromy.jpg','singapur-marina.jpg',
+const C='malajsie2026-v7';
+const F=['./','style.css','data.js','app.js','mapa.png','manifest.webmanifest','icon-192.png','singapur-stromy.jpg','singapur-marina.jpg',
  ...['bricolage-grotesque','instrument-sans'].flatMap(f=>['latin','latin-ext'].map(s=>`fonts/${f}-${s}-wght-normal.woff2`))];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('malajsie2026-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));

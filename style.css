@@ -27,16 +27,8 @@ main.wrap{margin-top:-22px}
 .now small,.muted{color:var(--mut);font-size:.9rem}
 .warn{background:var(--warn);color:var(--warnink);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:.95rem}
 .warn a{color:inherit;font-weight:600}
-/* Mapa je tmavá i ve světlém režimu: prohlížeče s vynuceným tmavým režimem (Samsung) světlou mapu přebarví nečitelně. */
-.map{--card:#14272b;--ink:#f2f8f8;--mut:#b9cbce;--kl:#a3aff5;--lgk:#5fcdd0;--pen:#f58fb2;--open:#edb35a;--sea:#10323a;--land:#2b4a52;--land2:#1d363d;
- background:var(--sea);border-radius:18px;overflow:hidden;margin-top:16px;position:relative}
-.map svg{display:block;width:100%;height:auto;max-height:66vh}
-.map text{font:600 12px Instrument,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--sea);stroke-width:3px;stroke-linejoin:round}
-.map a{cursor:pointer}.map a text{font-size:13.5px}
-.map .sm{font-weight:500;font-size:11px;fill:var(--mut)}
-.key{font-size:.85rem;padding:0 14px 12px;color:var(--mut)}
-.key span{display:inline-block;width:22px;border-top:3px solid var(--lgk);vertical-align:4px;margin-right:6px}
-.key .dash{border-top-style:dashed;border-color:var(--open);margin-left:14px}
+.map{border-radius:18px;overflow:hidden;margin-top:16px;position:relative}
+.map img{display:block;width:100%;height:auto}.map a{position:absolute}
 
 .block{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:28px 0 4px;color:var(--c)}
 .block h2{font-size:1.45rem}.block span{font-size:.9rem;font-weight:600;white-space:nowrap}
@@ -94,9 +86,9 @@ select{min-height:44px;border-radius:12px;border:1px solid var(--line);backgroun
 .tabs a{flex:1;max-width:130px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.76rem;font-weight:600;color:var(--mut);text-decoration:none;position:relative;border-radius:12px;white-space:nowrap}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tabs [aria-current]{color:var(--lgk);background:var(--bg)}
-.tabs b{position:absolute;top:3px;left:calc(50% + 9px);background:var(--pen);color:var(--card);border-radius:9px;min-width:18px;line-height:18px;font-size:.7rem;text-align:center;padding:0 4px}
+.tabs b{position:absolute;top:3px;left:calc(50% + 9px);background:#fbd3e0;color:#6b0f33;font-weight:700;border-radius:9px;min-width:18px;line-height:18px;font-size:.7rem;text-align:center;padding:0 4px}
 .tabs b:empty{display:none}
-@media(min-width:860px){.cols{display:grid;grid-template-columns:420px 1fr;gap:28px;align-items:start}.mapcol{position:sticky;top:16px}.map svg{max-height:75vh}.view:not(#plan){max-width:760px}#tipy.view{max-width:none}}
+@media(min-width:860px){.cols{display:grid;grid-template-columns:420px 1fr;gap:28px;align-items:start}.mapcol{position:sticky;top:16px}.view:not(#plan){max-width:760px}#tipy.view{max-width:none}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .rada summary{grid-template-columns:1fr 20px}.rada .in{padding-left:14px}
 blockquote{margin:12px 0 0;padding:12px;background:var(--bg);border-radius:12px;font-size:.95rem}

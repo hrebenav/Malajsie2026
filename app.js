@@ -50,15 +50,9 @@ $('#costs').innerHTML=`<table class="cost">${COSTS.map(c=>`<tr><td>${c[0]}</td><
 $('#guide').innerHTML=GUIDE.map(g=>`<details class="day rada" id="rada-${g.id}"><summary><span><span class="state ask">${g.w}</span><h3>${g.t}</h3><small>${g.s}</small></span></summary><div class="in"><ul>${g.l.map(l=>`<li>${l}</li>`).join('')}</ul>${g.copy?`<blockquote>${g.copy}</blockquote>`:''}<div class="acts">${g.copy?`<button class="btn pri" data-copy="${g.id}">Zkopírovat zprávu</button>`:''}${links(g.a)}</div></div></details>`).join('');
 $('#facts').innerHTML=FACTS.map(f=>`<div class="card"><h3>${f.t}</h3><ul>${f.l.map(l=>`<li>${l}</li>`).join('')}</ul></div>`).join('');
 
-// Mapa
-const K=360/5.8,P=(x,y)=>[(x-98.9)*K,(7.1-y)*K].map(v=>+v.toFixed(1));
-const pt={kl:P(101.69,3.14),lgk:P(99.78,6.35),pen:P(100.3,5.4),cam:P(101.38,4.47),ipoh:P(101.08,4.6),sin:P(103.83,1.35),mel:P(102.25,2.19)};
-const arc=(a,b,k)=>`M${a}Q${(a[0]+b[0])/2+k} ${(a[1]+b[1])/2} ${b}`;
-const pin=(p,c,n,s,go,dx,an,up=0)=>`<a href="#${go}" aria-label="${n}, ${s}"><rect x="${p[0]-22}" y="${p[1]-22}" width="44" height="44" fill="transparent"/><circle cx="${p[0]}" cy="${p[1]}" r="7" fill="${c}" stroke="var(--card)" stroke-width="2.5"/><text x="${p[0]+dx}" y="${p[1]+1-up}" text-anchor="${an}">${n}</text><text class="sm" x="${p[0]+dx}" y="${p[1]+15-up}" text-anchor="${an}">${s}</text></a>`;
-$('#map').innerHTML=`<path d="${SHAPES.Indonesia}${SHAPES.Thailand}" fill="var(--land2)"/><path d="${SHAPES.Malaysia}${SHAPES.Singapore}" fill="var(--land)"/>
-<text class="sm" x="292" y="20" text-anchor="middle">Jihočínské moře</text><text class="sm" x="52" y="262" text-anchor="middle">Sumatra</text>
-<g fill="none" stroke-width="3" stroke-linecap="round"><path d="${arc(pt.kl,pt.lgk,-72)}" stroke="var(--lgk)"/><path d="${arc(pt.lgk,pt.pen,-14)}" stroke="var(--lgk)"/><path d="M${pt.pen}L${pt.ipoh}L${pt.cam}L${pt.kl}" stroke="var(--open)" stroke-dasharray="1 7"/><path d="M${pt.kl}L${pt.mel}" stroke="var(--kl)" stroke-dasharray="1 7"/><path d="${arc(pt.kl,pt.sin,34)}" stroke="var(--open)" stroke-dasharray="1 7"/></g>
-${pin(pt.lgk,'var(--lgk)','Langkawi','28. 12. – 2. 1.','b-lgk',-1,'middle').replace(/(<text[^>]*y=")([\d.]+)/g,(m,a,y)=>a+(+y-31))}${pin(pt.pen,'var(--pen)','Penang','2.–4. 1.','b-pen',12,'start',12)}${pin(pt.cam,'var(--open)','Cameron Highlands','4.–5. 1.','b-open',12,'start')}${pin(pt.ipoh,'var(--open)','Ipoh','','2027-01-04',-12,'end',-3)}${pin(pt.mel,'var(--kl)','Melaka','27. 12.','2026-12-27',-12,'end')}${pin(pt.kl,'var(--kl)','Kuala Lumpur','26.–28. 12.','b-kl',12,'start',10)}${pin(pt.sin,'var(--open)','Singapur','6.–8. 1.','b-sin',-10,'end')}`;
+// Mapa je obrázek mapa.png (zdroj/mapa.html), aby ji prohlížeč v tmavém režimu nepřebarvil. Tady jsou jen klikací místa: název, cíl, střed x, y, šířka, výška v bodech mapy 360 × 414.
+$('#map').insertAdjacentHTML('beforeend',[['Langkawi','b-lgk',54,28,90,62],['Penang','b-pen',118,90,96,44],['Ipoh','2027-01-04',116,154,64,34],['Cameron Highlands','b-open',217,164,136,44],['Kuala Lumpur','b-kl',214,242,120,44],['Melaka','2026-12-27',182,306,84,44],['Singapur','b-sin',272,357,96,44]]
+ .map(([n,g,x,y,w,h])=>`<a href="#${g}" aria-label="${n}" style="left:${(x-w/2)/3.6}%;top:${(y-h/2)/4.14}%;width:${w/3.6}%;height:${h/4.14}%"></a>`).join(''));
 
 function route(){
   const h=location.hash.slice(1),views=['plan','spani','tipy','zaridit','info'],t=views.includes(h)||!h?null:document.getElementById(h),v=views.includes(h)?h:t?.closest('.view')?.id||'plan';
