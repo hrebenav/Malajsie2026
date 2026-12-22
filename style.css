@@ -27,7 +27,9 @@ main.wrap{margin-top:-22px}
 .now small,.muted{color:var(--mut);font-size:.9rem}
 .warn{background:var(--warn);color:var(--warnink);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:.95rem}
 .warn a{color:inherit;font-weight:600}
-.map{background:var(--sea);border-radius:18px;overflow:hidden;margin-top:16px;position:relative}
+/* Mapa je tmavá i ve světlém režimu: prohlížeče s vynuceným tmavým režimem (Samsung) světlou mapu přebarví nečitelně. */
+.map{--card:#14272b;--ink:#f2f8f8;--mut:#b9cbce;--kl:#a3aff5;--lgk:#5fcdd0;--pen:#f58fb2;--open:#edb35a;--sea:#10323a;--land:#2b4a52;--land2:#1d363d;
+ background:var(--sea);border-radius:18px;overflow:hidden;margin-top:16px;position:relative}
 .map svg{display:block;width:100%;height:auto;max-height:66vh}
 .map text{font:600 12px Instrument,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--sea);stroke-width:3px;stroke-linejoin:round}
 .map a{cursor:pointer}.map a text{font-size:13.5px}
