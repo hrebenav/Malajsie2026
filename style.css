@@ -96,3 +96,5 @@ select{min-height:44px;border-radius:12px;border:1px solid var(--line);backgroun
 .tabs b:empty{display:none}
 @media(min-width:860px){.cols{display:grid;grid-template-columns:420px 1fr;gap:28px;align-items:start}.mapcol{position:sticky;top:16px}.map svg{max-height:75vh}.view:not(#plan){max-width:760px}#tipy.view{max-width:none}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.rada summary{grid-template-columns:1fr 20px}.rada .in{padding-left:14px}
+blockquote{margin:12px 0 0;padding:12px;background:var(--bg);border-radius:12px;font-size:.95rem}

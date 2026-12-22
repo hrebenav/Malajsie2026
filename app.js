@@ -16,7 +16,7 @@ function now(){
   const left=Math.round((dt(DAYS[0].d)-dt(today))/864e5);let h;
   if(cur){h=`<small>Dnes, ${nice(cur.d)}</small><p class="big">${cur.t}</p><p>${cur.s}</p>${cur.n?`<p class="muted">Spíte: ${cur.n}</p>`:''}${cur.w?`<p class="warn">${cur.w}</p>`:''}<div class="acts"><a class="btn pri" href="#${cur.d}">Celý den</a></div>`}
   else if(left>0){const w=left===1?'Zítra letíte':left<5?`Za ${left} dny letíte`:`Za ${left} dní letíte`;
-    h=`<p class="big">${w}</p><p>Pátek 25. 12., 10:30 z Prahy</p>${done.mdac?'':'<p class="warn"><b>Od 23. 12. vyplňte kartu MDAC.</b> Bez ní vás do Malajsie nemusí pustit. <a href="#zaridit">Co zařídit</a></p>'}`}
+    h=`<p class="big">${w}</p><p>Pátek 25. 12., 10:30 z Prahy</p>${done.mdac?'':'<p class="warn"><b>Od 23. 12. vyplňte kartu MDAC.</b> Bez ní vás do Malajsie nemusí pustit. <a href="#rada-mdac">Jak na to</a></p>'}`}
   else h='<p class="big">Už jste doma</p><p>Program zůstává níže na památku.</p>';
   $('#now').innerHTML=`<div class="now">${h}</div>`;
 }
@@ -41,12 +41,13 @@ function tips(){
 }
 function badge(){const n=TODO[0].i.filter(x=>!done[x.id]).length;$('#left').textContent=n||'';}
 function todo(){
-  const row=(id,t,p,a,s)=>`<label class="task${s?' s':''}"><input type="checkbox" data-id="${id}"${done[id]?' checked':''}><span><b>${t}</b>${p?`<span>${p}</span>`:''}${a?` <a href="${a[1]}" target="_blank" rel="noopener">${a[0]}</a>`:''}</span></label>`;
+  const row=(id,t,p,a,s)=>`<label class="task${s?' s':''}"><input type="checkbox" data-id="${id}"${done[id]?' checked':''}><span><b>${t}</b>${p?`<span>${p}</span>`:''}${a?` <a href="${a[1]}"${a[1][0]==='#'?'':' target="_blank" rel="noopener"'}>${a[0]}</a>`:''}</span></label>`;
   $('#todo').innerHTML=TODO.map(g=>`<h3 class="sub">${g.t}</h3><div class="card">${g.i.map(x=>row(x.id,x.t,x.p,x.a)).join('')}</div>`).join('')+`<h3 class="sub">Balení</h3><div class="card">${PACK.map(x=>row('p:'+x,x,'',null,1)).join('')}</div>`;
 }
 $('#flights').innerHTML=FLIGHTS.map(f=>`<div class="card"><h4>${f.d}</h4><div class="fl"><div><b>${f.f[0]}</b><small>${f.f[1]}</small></div><i></i><div><b>${f.to[0]}</b><small>${f.to[1]}</small></div></div><p class="muted">${f.n}</p></div>`).join('');
 $('#stays').innerHTML=STAYS.map(s=>`<div class="card"><span class="state${s.ask?' ask':''}">${s.ask||s.ok}</span><h4>${s.n}</h4><p><b>${s.w}</b></p><p>${s.p}</p>${s.pr?`<p class="muted">${s.pr}</p>`:''}<div class="acts">${links(s.a)}</div></div>`).join('');
 $('#costs').innerHTML=`<table class="cost">${COSTS.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td></tr>`).join('')}</table><p class="muted" style="margin-top:8px">Ceny na osobu podle chatu.</p>`;
+$('#guide').innerHTML=GUIDE.map(g=>`<details class="day rada" id="rada-${g.id}"><summary><span><span class="state ask">${g.w}</span><h3>${g.t}</h3><small>${g.s}</small></span></summary><div class="in"><ul>${g.l.map(l=>`<li>${l}</li>`).join('')}</ul>${g.copy?`<blockquote>${g.copy}</blockquote>`:''}<div class="acts">${g.copy?`<button class="btn pri" data-copy="${g.id}">Zkopírovat zprávu</button>`:''}${links(g.a)}</div></div></details>`).join('');
 $('#facts').innerHTML=FACTS.map(f=>`<div class="card"><h3>${f.t}</h3><ul>${f.l.map(l=>`<li>${l}</li>`).join('')}</ul></div>`).join('');
 
 // Mapa
@@ -60,14 +61,14 @@ $('#map').innerHTML=`<path d="${SHAPES.Indonesia}${SHAPES.Thailand}" fill="var(-
 ${pin(pt.lgk,'var(--lgk)','Langkawi','28. 12. – 2. 1.','b-lgk',-1,'middle').replace(/(<text[^>]*y=")([\d.]+)/g,(m,a,y)=>a+(+y-31))}${pin(pt.pen,'var(--pen)','Penang','2.–4. 1.','b-pen',12,'start',12)}${pin(pt.cam,'var(--open)','Cameron Highlands','4.–5. 1.','b-open',12,'start')}${pin(pt.ipoh,'var(--open)','Ipoh','','2027-01-04',-12,'end',-3)}${pin(pt.mel,'var(--kl)','Melaka','27. 12.','2026-12-27',-12,'end')}${pin(pt.kl,'var(--kl)','Kuala Lumpur','26.–28. 12.','b-kl',12,'start',10)}${pin(pt.sin,'var(--open)','Singapur','6.–8. 1.','b-sin',-10,'end')}`;
 
 function route(){
-  const h=location.hash.slice(1),views=['plan','spani','tipy','zaridit','info'],v=views.includes(h)?h:'plan';
+  const h=location.hash.slice(1),views=['plan','spani','tipy','zaridit','info'],t=views.includes(h)||!h?null:document.getElementById(h),v=views.includes(h)?h:t?.closest('.view')?.id||'plan';
   views.forEach(x=>{$('#'+x).hidden=x!==v});
   document.querySelectorAll('.tabs a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  const t=h&&v==='plan'&&h!=='plan'&&document.getElementById(h);
   if(t){if(t.open===false)t.open=true;t.scrollIntoView({block:'start'})}else scrollTo({top:0,behavior:'instant'});
 }
 document.addEventListener('click',e=>{
-  const p=e.target.closest('[data-place]'),r=e.target.closest('[data-rm]'),a=e.target.closest('a[href^="#"]');
+  const p=e.target.closest('[data-place]'),r=e.target.closest('[data-rm]'),a=e.target.closest('a[href^="#"]'),c=e.target.closest('[data-copy]');
+  if(c){const q=c.closest('.in').querySelector('blockquote');navigator.clipboard?.writeText(q.textContent).then(()=>{c.textContent='Zkopírováno'},()=>getSelection().selectAllChildren(q))}
   if(p){place=p.dataset.place;tips()}
   if(r){delete added[r.dataset.rm];save('added',added);days();tips()}
   if(a&&(a.getAttribute('href')===location.hash))route(); // klepnutí na stejný odkaz podruhé
