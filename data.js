@@ -18,10 +18,10 @@ const M={
   beacon:gm('Beacon Executive Suites, 142 Jalan Sungai Pinang, George Town, Penang')
 };
 const DAYS=[
- {d:'2026-12-25',b:'way',t:'Odlet z Prahy',s:'10:30, přes Istanbul',li:['Pegasus z Prahy v 10:30, přestup na letišti Istanbul Sabiha Gökçen','Na letišti být kolem 8:00','Rohlíky a pití do letadla'],a:[['Letiště Praha',gm('Václav Havel Airport Prague Terminal 1')]]},
+ {d:'2026-12-25',b:'way',t:'Odlet z Prahy',s:'10:30, přes Istanbul',li:['Pegasus z Prahy v 10:30, přestup na letišti Istanbul Sabiha Gökçen','Cesta do Kuala Lumpur trvá i s přestupem 15 h 15 min','Na letišti být kolem 8:00','Rohlíky a pití do letadla'],a:[['Letiště Praha',gm('Václav Havel Airport Prague Terminal 1')]]},
  {d:'2026-12-26',b:'kl',t:'Přílet do Kuala Lumpur',s:'přílet 8:45',li:['Po příletu pasová kontrola, k ní je potřeba vyplněná karta MDAC','Cesta do centra, oběd a potom check-in','Odpoledne bazén a aklimatizace, posun je +7 hodin'],n:'NaiBnB v Regalia Residence',a:[['Navigovat na ubytování',M.kl]]},
  {d:'2026-12-27',b:'kl',t:'Melaka a mešita Putra',s:'celodenní výlet z Kuala Lumpur',li:['Mešita Putra v Putrajayi, růžová mešita u jezera, leží po cestě na jih','Dál do Melaky, z Kuala Lumpur je to asi 2 hodiny','Do mešity zakrytá ramena a kolena, ženy i vlasy. Kolem poledne a odpoledne bývají pro návštěvníky přestávky na modlitbu'],n:'NaiBnB v Regalia Residence',a:[['Mešita Putra',gm('Putra Mosque Putrajaya')],['Melaka',gm('Jonker Street Melaka')]],tips:'kl'},
- {d:'2026-12-28',b:'kl',t:'Večer přelet na Langkawi',s:'odlet 20:05',li:['Dopoledne a odpoledne ještě v Kuala Lumpur, domluvit úschovu batohů po check-outu','Z centra vyrazit kolem 16:30, letiště je asi hodinu daleko','Odlet 20:05, přílet 21:10'],w:'Lavigo má podle rezervačních webů check-in jen do 22:00. Napište jim předem, že dorazíte kolem 22:00.',n:'Lavigo Resort, Langkawi',a:[['Navigovat na Lavigo',M.lav]]},
+ {d:'2026-12-28',b:'kl',t:'Večer přelet na Langkawi',s:'odlet 20:05',li:['Dopoledne a odpoledne ještě v Kuala Lumpur, domluvit úschovu batohů po check-outu','Z centra vyrazit kolem 16:30, letiště je asi hodinu daleko','Odlet 20:05, přílet 21:10, let trvá 1 h 5 min'],w:'Lavigo má podle rezervačních webů check-in jen do 22:00. Napište jim předem, že dorazíte kolem 22:00.',n:'Lavigo Resort, Langkawi',a:[['Navigovat na Lavigo',M.lav]]},
  {d:'2026-12-29',b:'lgk',t:'Langkawi',s:'volný program',li:['Pláž Pantai Cenang, bazén, půjčení skútrů','V resortu je samoobslužná prádelna'],n:'Lavigo Resort',tips:'lgk'},
  {d:'2026-12-30',b:'lgk',t:'Langkawi',s:'volný program',li:['Dobrý den na lanovku a Sky Bridge, pokud bude jasno'],n:'Lavigo Resort',tips:'lgk'},
  {d:'2026-12-31',b:'lgk',t:'Stěhování a Silvestr',s:'přesun do Vila Thai',li:['Check-out z Laviga do 12:00, přesun do Vila Thai, k pláži je to asi 13 minut pěšky','Večer oslava na pláži Pantai Cenang'],n:'Vila Thai, Langkawi',a:[['Navigovat na Vila Thai',M.thai]],tips:'lgk'},
@@ -33,14 +33,15 @@ const DAYS=[
  {d:'2027-01-06',b:'sin',t:'Přelet do Singapuru',s:'let zatím nekoupený',li:['Před cestou vyplnit SG Arrival Card','Večer světelná show v Gardens by the Bay','Kdo do Singapuru neletí, má do 8. 1. večer volno, třeba na moře. V lednu spíš na západním pobřeží, na východě je monzun'],n:'Singapur, zatím nezarezervováno',tips:'sin'},
  {d:'2027-01-07',b:'sin',t:'Singapur',s:'celý den',li:['Marina Bay, čtvrti Chinatown a Little India','Jídlo v hawker centrech, je nejlevnější'],n:'Singapur, zatím nezarezervováno',tips:'sin'},
  {d:'2027-01-08',b:'sin',t:'Ze Singapuru do Kuala Lumpur',s:'na letišti ve 23:00',li:['Pro návrat do Malajsie vyplnit novou kartu MDAC','Přilétejte nejpozději kolem 20:00, ať máte rezervu na zpoždění','Qatar odlétá z terminálu 1. Pokud přiletíte na terminál 2, přejíždí se mezi nimi vlakem','Sraz všech nejpozději ve 23:00 na terminálu 1'],w:'Domů letíte už v noci z pátku na sobotu, ve 2:00. Na páteční noc hotel nepotřebujete.',a:[['KLIA, terminál 1',gm('KLIA Terminal 1')]]},
- {d:'2027-01-09',b:'home',t:'Domů přes Dauhá',s:'odlet 2:00, Praha 12:55',li:['Kuala Lumpur 2:00, Dauhá 4:45','Přestup skoro 4 hodiny','Dauhá 8:40, Praha 12:55'],a:[]}
+ {d:'2027-01-09',b:'home',t:'Domů přes Dauhá',s:'odlet 2:00, Praha 12:55',li:['Kuala Lumpur 2:00, Dauhá 4:45, let trvá 7 h 45 min','Přestup 3 h 55 min','Dauhá 8:40, Praha 12:55, let trvá 6 h 15 min'],a:[]}
 ];
+// t = čistá doba letu po přepočtu časových pásem (Praha +1, Dauhá +3, Malajsie +8)
 const FLIGHTS=[
- {d:'pá 25. 12.',f:['10:30','Praha'],to:['8:45','Kuala Lumpur, so 26. 12.'],n:'Pegasus, přestup Istanbul Sabiha Gökçen. V ceně je i odbavené zavazadlo.'},
- {d:'po 28. 12.',f:['20:05','Kuala Lumpur'],to:['21:10','Langkawi'],n:'Podle času jde nejspíš o AirAsia AK6326, a tedy terminál 2. Ověřte na letence. Jen příruční zavazadlo.'},
- {d:'so 2. 1.',f:['17:45','Langkawi'],to:['18:25','Penang'],n:'Čas příletu je odhad podle délky letu. Jen příruční zavazadlo.'},
- {d:'so 9. 1.',f:['2:00','Kuala Lumpur, T1'],to:['4:45','Dauhá'],n:'Qatar Airways QR849. Odbavené zavazadlo 25 kg v ceně.'},
- {d:'so 9. 1.',f:['8:40','Dauhá'],to:['12:55','Praha, T1'],n:'Qatar Airways QR291. Online check-in se otevírá 48 hodin předem.'}
+ {d:'pá 25. 12.',f:['10:30','Praha'],to:['8:45','Kuala Lumpur, so 26. 12.'],t:'15 h 15 min',tl:'Celá cesta i s přestupem',n:'Hodiny posuňte o 7 dopředu. Pegasus, přestup Istanbul Sabiha Gökçen. V ceně je i odbavené zavazadlo.'},
+ {d:'po 28. 12.',f:['20:05','Kuala Lumpur'],to:['21:10','Langkawi'],t:'1 h 5 min',n:'Podle času jde nejspíš o AirAsia AK6326, a tedy terminál 2. Ověřte na letence. Jen příruční zavazadlo.'},
+ {d:'so 2. 1.',f:['17:45','Langkawi'],to:['18:25','Penang'],t:'asi 40 min',n:'Čas příletu je odhad podle délky letu. Jen příruční zavazadlo.'},
+ {d:'so 9. 1.',f:['2:00','Kuala Lumpur, T1'],to:['4:45','Dauhá'],t:'7 h 45 min',n:'V Dauhá je o 5 hodin méně než v Malajsii. Qatar Airways QR849. Odbavené zavazadlo 25 kg v ceně.'},
+ {d:'so 9. 1.',f:['8:40','Dauhá'],to:['12:55','Praha, T1'],t:'6 h 15 min',n:'V Praze je o 2 hodiny méně než v Dauhá. Celá cesta domů i s přestupem trvá 17 h 55 min. Qatar Airways QR291. Online check-in se otevírá 48 hodin předem.'}
 ];
 const STAYS=[
  {n:'NaiBnB in Regalia Residence',w:'26.–28. 12., 2 noci',ok:'Zarezervováno',p:'Kuala Lumpur. Dvě ložnice, dva bazény. Metro PWTC je asi 7 minut pěšky.',pr:'867 Kč na osobu',a:[['Navigovat',M.kl],['Booking','https://www.booking.com/Share-aaSx50']]},
